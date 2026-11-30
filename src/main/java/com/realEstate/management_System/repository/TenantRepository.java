@@ -1,4 +1,7 @@
 package com.realEstate.management_System.repository;
 
-public class TenantRepository {
+import com.realEstate.management_System.domain.Tenant;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TenantRepository extends JpaRepository<Tenant, Long> {
 }

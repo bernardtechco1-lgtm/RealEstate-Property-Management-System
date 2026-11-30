@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="container" style="max-width:360px;">
+    <div class="card">
+        <h2>Sign in</h2>
+
+        <p class="alert error" th:if="${param.error}">Invalid email or password.</p>
+        <p class="alert success" th:if="${param.logout}">You have been logged out.</p>
+        <p class="alert success" th:if="${param.registered}">Account created. You can log in now.</p>
+
+        <form th:action="@{/login}" method="post">
+            <label>Email
+                <input type="text" name="username" autofocus>
+            </label>
+            <label>Password
+                <input type="password" name="password">
+            </label>
+            <button type="submit" class="btn" style="margin-top:16px;">Log in</button>
+        </form>
+
+        <p>No account yet? <a th:href="@{/register}">Sign up</a></p>
+    </div>
+</div>
+</body>
+</html>

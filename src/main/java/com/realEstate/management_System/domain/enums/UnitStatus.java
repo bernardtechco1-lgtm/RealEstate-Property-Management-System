@@ -1,4 +1,3 @@
 package com.realEstate.management_System.domain.enums;
 
-public class UnitStatus {
-}
+public enum UnitStatus { VACANT, OCCUPIED, MAINTENANCE }

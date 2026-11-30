@@ -1,4 +1,6 @@
 package com.realEstate.management_System.domain.enums;
 
-public class Role {
+public enum Role {
+    OWNER,
+    TENANT
 }
