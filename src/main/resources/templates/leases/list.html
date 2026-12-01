@@ -42,7 +42,8 @@
             <td th:text="${l.startDate}"></td>
             <td th:text="${l.endDate}"></td>
             <td th:text="${l.monthlyRent}"></td>
-            <td th:text="${l.status}"></td>
+            <td><span class="badge" th:text="${l.status}"
+                      th:classappend="${l.status == 'ACTIVE'} ? 'ok' : (${l.status == 'DRAFT'} ? 'warn' : 'off')"></span></td>
             <td>
                 <a class="btn secondary" th:href="@{/leases/{id}(id=${l.id})}">View</a>
                 <a class="btn" th:href="@{/leases/{id}/edit(id=${l.id})}">Edit</a>

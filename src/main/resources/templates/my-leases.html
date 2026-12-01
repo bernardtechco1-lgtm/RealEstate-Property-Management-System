@@ -32,7 +32,7 @@
             <td th:text="${l.startDate}"></td>
             <td th:text="${l.endDate}"></td>
             <td th:text="${l.monthlyRent}"></td>
-            <td th:text="${l.status}"></td>
+            <td><span class="badge" th:text="${l.status}" th:classappend="${l.status == 'ACTIVE'} ? 'ok' : (${l.status == 'DRAFT'} ? 'warn' : 'off')"></span></td>
         </tr>
         <tr th:if="${leases == null or #lists.isEmpty(leases)}">
             <td colspan="6">You have no leases yet.</td>

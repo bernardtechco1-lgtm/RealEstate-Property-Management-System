@@ -40,7 +40,7 @@
             <td th:text="${u.property.name}"></td>
             <td th:text="${u.bedrooms}"></td>
             <td th:text="${u.monthlyRent}"></td>
-            <td th:text="${u.status}"></td>
+            <td><span class="badge" th:text="${u.status}" th:classappend="${u.status == 'OCCUPIED'} ? 'ok' : (${u.status == 'VACANT'} ? 'warn' : 'off')"></span></td>
             <td>
                 <a class="btn secondary" th:href="@{/units/{id}(id=${u.id})}">View</a>
                 <a class="btn" th:href="@{/units/{id}/edit(id=${u.id})}">Edit</a>

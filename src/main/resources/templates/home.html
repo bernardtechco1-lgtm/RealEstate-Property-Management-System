@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home</title>
+    <title>Dashboard - Property Management</title>
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
@@ -25,9 +25,35 @@
 </nav>
 
 <div class="container">
-    <div class="card">
-        <h1>Welcome</h1>
-        <p>Signed in as <span th:text="${username}"></span></p>
+    <div class="hero">
+        <h1>Welcome back, <span th:text="${username}"></span></h1>
+        <p th:if="${isOwner}">Here is how your portfolio looks today.</p>
+        <p th:unless="${isOwner}">View your lease details any time.</p>
+    </div>
+
+    <div th:if="${isOwner}">
+        <div class="stats">
+            <div class="stat"><div class="num" th:text="${propertyCount}">0</div><div class="label">Properties</div></div>
+            <div class="stat navy"><div class="num" th:text="${unitCount}">0</div><div class="label">Total units</div></div>
+            <div class="stat"><div class="num" th:text="${occupiedCount}">0</div><div class="label">Occupied</div></div>
+            <div class="stat gold"><div class="num" th:text="${vacantCount}">0</div><div class="label">Vacant</div></div>
+            <div class="stat navy"><div class="num" th:text="${occupancyRate} + '%'">0%</div><div class="label">Occupancy</div></div>
+            <div class="stat"><div class="num" th:text="${tenantCount}">0</div><div class="label">Tenants</div></div>
+            <div class="stat gold"><div class="num" th:text="${activeLeaseCount}">0</div><div class="label">Active leases</div></div>
+        </div>
+
+        <h2>Quick actions</h2>
+        <div class="shortcuts">
+            <a class="shortcut" th:href="@{/properties/new}">+ Add property<small>Register a new building</small></a>
+            <a class="shortcut" th:href="@{/units/new}">+ Add unit<small>Add a flat, shop or room</small></a>
+            <a class="shortcut" th:href="@{/tenants/new}">+ Add tenant<small>Record a new tenant</small></a>
+            <a class="shortcut" th:href="@{/leases/new}">+ New lease<small>Link a tenant to a unit</small></a>
+        </div>
+    </div>
+
+    <div class="card" th:unless="${isOwner}">
+        <h2>Your account</h2>
+        <p>Open <a th:href="@{/my-leases}">My leases</a> to see the properties you rent.</p>
     </div>
 </div>
 </body>
