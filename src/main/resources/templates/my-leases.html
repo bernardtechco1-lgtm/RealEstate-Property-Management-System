@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My leases</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/my-leases}">My leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <h1>My leases</h1>
+    <p>Signed in as <span th:text="${username}"></span></p>
+
+    <table>
+        <thead>
+        <tr><th>Property</th><th>Unit</th><th>Start</th><th>End</th><th>Rent</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${leases}">
+            <td th:text="${l.unit.property.name}"></td>
+            <td th:text="${l.unit.unitNumber}"></td>
+            <td th:text="${l.startDate}"></td>
+            <td th:text="${l.endDate}"></td>
+            <td th:text="${l.monthlyRent}"></td>
+            <td th:text="${l.status}"></td>
+        </tr>
+        <tr th:if="${leases == null or #lists.isEmpty(leases)}">
+            <td colspan="6">You have no leases yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

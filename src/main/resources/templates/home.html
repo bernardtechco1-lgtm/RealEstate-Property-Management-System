@@ -9,7 +9,16 @@
 <body>
 <nav class="navbar">
     <a class="brand" th:href="@{/}">Property Management</a>
-    <div class="links"></div>
+    <div class="links" th:if="${isOwner}">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <div class="links" th:unless="${isOwner}">
+        <a th:href="@{/my-leases}">My leases</a>
+    </div>
     <form th:action="@{/logout}" method="post" class="logout">
         <button type="submit">Log out</button>
     </form>

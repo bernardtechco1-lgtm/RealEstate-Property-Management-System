@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Property</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <div class="card" style="max-width:520px;">
+        <h1 th:text="${property.id == null} ? 'Add property' : 'Edit property'">Property</h1>
+
+        <form th:action="@{/properties/save}" th:object="${property}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Name
+                <input type="text" th:field="*{name}">
+            </label>
+            <label>Address
+                <input type="text" th:field="*{address}">
+            </label>
+            <label>City
+                <input type="text" th:field="*{city}">
+            </label>
+
+            <label>Type
+                <select th:field="*{type}">
+                    <option th:each="t : ${types}" th:value="${t}" th:text="${t}"></option>
+                </select>
+            </label>
+
+            <label>Owner
+                <select th:field="*{owner.id}">
+                    <option th:each="o : ${owners}" th:value="${o.id}" th:text="${o.name}"></option>
+                </select>
+            </label>
+
+            <div style="margin-top:20px;">
+                <button type="submit" class="btn">Save</button>
+                <a class="btn secondary" th:href="@{/properties}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

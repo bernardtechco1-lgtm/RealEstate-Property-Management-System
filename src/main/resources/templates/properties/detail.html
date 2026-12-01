@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Property details</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h1 th:text="${property.name}">Property</h1>
+        <p><strong>Address:</strong> <span th:text="${property.address}"></span></p>
+        <p><strong>City:</strong> <span th:text="${property.city}"></span></p>
+        <p><strong>Type:</strong> <span th:text="${property.type}"></span></p>
+        <p><strong>Owner:</strong> <span th:text="${property.owner.name}"></span></p>
+        <a class="btn" th:href="@{/properties/{id}/edit(id=${property.id})}">Edit</a>
+        <a class="btn secondary" th:href="@{/properties}">Back to list</a>
+    </div>
+
+    <h2>Units</h2>
+    <table>
+        <thead>
+        <tr><th>Unit</th><th>Bedrooms</th><th>Rent</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${units}">
+            <td th:text="${u.unitNumber}"></td>
+            <td th:text="${u.bedrooms}"></td>
+            <td th:text="${u.monthlyRent}"></td>
+            <td th:text="${u.status}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(units)}">
+            <td colspan="4">This property has no units yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

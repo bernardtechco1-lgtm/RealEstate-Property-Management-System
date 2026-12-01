@@ -16,7 +16,10 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/css/**", "/js/**", "/images/**", "/login", "/register").permitAll()
+                        .requestMatchers("/css/**", "/js/**", "/images/**", "/login", "/register", "/error").permitAll()
+                        .requestMatchers("/owners/**", "/properties/**", "/units/**",
+                                "/tenants/**", "/leases/**").hasRole("OWNER")
+                        .requestMatchers("/my-leases").hasRole("TENANT")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

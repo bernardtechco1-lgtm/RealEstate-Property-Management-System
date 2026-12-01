@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lease details</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h1>Lease</h1>
+        <p><strong>Property:</strong> <span th:text="${lease.unit.property.name}"></span></p>
+        <p><strong>Unit:</strong> <span th:text="${lease.unit.unitNumber}"></span></p>
+        <p><strong>Tenant:</strong> <span th:text="${lease.tenant.fullName}"></span></p>
+        <p><strong>Start date:</strong> <span th:text="${lease.startDate}"></span></p>
+        <p><strong>End date:</strong> <span th:text="${lease.endDate}"></span></p>
+        <p><strong>Monthly rent:</strong> <span th:text="${lease.monthlyRent}"></span></p>
+        <p><strong>Security deposit:</strong> <span th:text="${lease.securityDeposit}"></span></p>
+        <p><strong>Status:</strong> <span th:text="${lease.status}"></span></p>
+        <a class="btn" th:href="@{/leases/{id}/edit(id=${lease.id})}">Edit</a>
+        <a class="btn secondary" th:href="@{/leases}">Back to list</a>
+    </div>
+</div>
+</body>
+</html>

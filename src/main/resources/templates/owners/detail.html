@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Owner details</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h1 th:text="${owner.name}">Owner</h1>
+        <p><strong>Email:</strong> <span th:text="${owner.email}"></span></p>
+        <p><strong>Phone:</strong> <span th:text="${owner.phone}"></span></p>
+        <p><strong>Address:</strong> <span th:text="${owner.address}"></span></p>
+        <a class="btn" th:href="@{/owners/{id}/edit(id=${owner.id})}">Edit</a>
+        <a class="btn secondary" th:href="@{/owners}">Back to list</a>
+    </div>
+
+    <h2>Properties</h2>
+    <table>
+        <thead>
+        <tr><th>Name</th><th>City</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${properties}">
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.city}"></td>
+            <td th:text="${p.type}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(properties)}">
+            <td colspan="3">This owner has no properties yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

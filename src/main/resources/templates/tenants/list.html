@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tenants</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <p class="alert success" th:if="${success}" th:text="${success}"></p>
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h1>Tenants</h1>
+        <a class="btn" th:href="@{/tenants/new}">Add tenant</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr><th>Name</th><th>Email</th><th>Phone</th><th>ID number</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${tenants}">
+            <td th:text="${t.fullName}"></td>
+            <td th:text="${t.email}"></td>
+            <td th:text="${t.phone}"></td>
+            <td th:text="${t.idNumber}"></td>
+            <td>
+                <a class="btn secondary" th:href="@{/tenants/{id}(id=${t.id})}">View</a>
+                <a class="btn" th:href="@{/tenants/{id}/edit(id=${t.id})}">Edit</a>
+                <form th:action="@{/tenants/{id}/delete(id=${t.id})}" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete this tenant?');">
+                    <button type="submit" class="btn danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(tenants)}">
+            <td colspan="5">No tenants yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

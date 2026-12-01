@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Units</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <p class="alert success" th:if="${success}" th:text="${success}"></p>
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h1>Units</h1>
+        <a class="btn" th:href="@{/units/new}">Add unit</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr><th>Unit</th><th>Property</th><th>Bedrooms</th><th>Rent</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${units}">
+            <td th:text="${u.unitNumber}"></td>
+            <td th:text="${u.property.name}"></td>
+            <td th:text="${u.bedrooms}"></td>
+            <td th:text="${u.monthlyRent}"></td>
+            <td th:text="${u.status}"></td>
+            <td>
+                <a class="btn secondary" th:href="@{/units/{id}(id=${u.id})}">View</a>
+                <a class="btn" th:href="@{/units/{id}/edit(id=${u.id})}">Edit</a>
+                <form th:action="@{/units/{id}/delete(id=${u.id})}" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete this unit?');">
+                    <button type="submit" class="btn danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(units)}">
+            <td colspan="6">No units yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

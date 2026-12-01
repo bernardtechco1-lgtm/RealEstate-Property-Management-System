@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unit details</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h1>Unit <span th:text="${unit.unitNumber}"></span></h1>
+        <p><strong>Property:</strong> <span th:text="${unit.property.name}"></span></p>
+        <p><strong>Bedrooms:</strong> <span th:text="${unit.bedrooms}"></span></p>
+        <p><strong>Monthly rent:</strong> <span th:text="${unit.monthlyRent}"></span></p>
+        <p><strong>Status:</strong> <span th:text="${unit.status}"></span></p>
+        <a class="btn" th:href="@{/units/{id}/edit(id=${unit.id})}">Edit</a>
+        <a class="btn secondary" th:href="@{/units}">Back to list</a>
+    </div>
+
+    <h2>Lease history</h2>
+    <table>
+        <thead>
+        <tr><th>Tenant</th><th>Start</th><th>End</th><th>Rent</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${leases}">
+            <td th:text="${l.tenant.fullName}"></td>
+            <td th:text="${l.startDate}"></td>
+            <td th:text="${l.endDate}"></td>
+            <td th:text="${l.monthlyRent}"></td>
+            <td th:text="${l.status}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(leases)}">
+            <td colspan="5">This unit has no leases yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

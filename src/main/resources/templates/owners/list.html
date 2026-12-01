@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Owners</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <p class="alert success" th:if="${success}" th:text="${success}"></p>
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h1>Owners</h1>
+        <a class="btn" th:href="@{/owners/new}">Add owner</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="o : ${owners}">
+            <td th:text="${o.name}"></td>
+            <td th:text="${o.email}"></td>
+            <td th:text="${o.phone}"></td>
+            <td th:text="${o.address}"></td>
+            <td>
+                <a class="btn secondary" th:href="@{/owners/{id}(id=${o.id})}">View</a>
+                <a class="btn" th:href="@{/owners/{id}/edit(id=${o.id})}">Edit</a>
+                <form th:action="@{/owners/{id}/delete(id=${o.id})}" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete this owner?');">
+                    <button type="submit" class="btn danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(owners)}">
+            <td colspan="5">No owners yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

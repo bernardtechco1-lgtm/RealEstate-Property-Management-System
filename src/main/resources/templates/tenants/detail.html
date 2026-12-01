@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tenant details</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h1 th:text="${tenant.fullName}">Tenant</h1>
+        <p><strong>Email:</strong> <span th:text="${tenant.email}"></span></p>
+        <p><strong>Phone:</strong> <span th:text="${tenant.phone}"></span></p>
+        <p><strong>ID number:</strong> <span th:text="${tenant.idNumber}"></span></p>
+        <p><strong>Emergency contact:</strong> <span th:text="${tenant.emergencyContact}"></span></p>
+        <a class="btn" th:href="@{/tenants/{id}/edit(id=${tenant.id})}">Edit</a>
+        <a class="btn secondary" th:href="@{/tenants}">Back to list</a>
+    </div>
+
+    <h2>Leases</h2>
+    <table>
+        <thead>
+        <tr><th>Property</th><th>Unit</th><th>Start</th><th>End</th><th>Rent</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${leases}">
+            <td th:text="${l.unit.property.name}"></td>
+            <td th:text="${l.unit.unitNumber}"></td>
+            <td th:text="${l.startDate}"></td>
+            <td th:text="${l.endDate}"></td>
+            <td th:text="${l.monthlyRent}"></td>
+            <td th:text="${l.status}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(leases)}">
+            <td colspan="6">This tenant has no leases yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

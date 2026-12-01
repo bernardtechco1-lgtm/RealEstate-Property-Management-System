@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leases</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="navbar">
+    <a class="brand" th:href="@{/}">Property Management</a>
+    <div class="links">
+        <a th:href="@{/owners}">Owners</a>
+        <a th:href="@{/properties}">Properties</a>
+        <a th:href="@{/units}">Units</a>
+        <a th:href="@{/tenants}">Tenants</a>
+        <a th:href="@{/leases}">Leases</a>
+    </div>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Log out</button>
+    </form>
+</nav>
+
+<div class="container">
+    <p class="alert success" th:if="${success}" th:text="${success}"></p>
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h1>Leases</h1>
+        <a class="btn" th:href="@{/leases/new}">Add lease</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr><th>Property</th><th>Unit</th><th>Tenant</th><th>Start</th><th>End</th><th>Rent</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${leases}">
+            <td th:text="${l.unit.property.name}"></td>
+            <td th:text="${l.unit.unitNumber}"></td>
+            <td th:text="${l.tenant.fullName}"></td>
+            <td th:text="${l.startDate}"></td>
+            <td th:text="${l.endDate}"></td>
+            <td th:text="${l.monthlyRent}"></td>
+            <td th:text="${l.status}"></td>
+            <td>
+                <a class="btn secondary" th:href="@{/leases/{id}(id=${l.id})}">View</a>
+                <a class="btn" th:href="@{/leases/{id}/edit(id=${l.id})}">Edit</a>
+                <form th:action="@{/leases/{id}/delete(id=${l.id})}" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete this lease?');">
+                    <button type="submit" class="btn danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(leases)}">
+            <td colspan="8">No leases yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
